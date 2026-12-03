@@ -1,0 +1,17 @@
+{
+  "accueil": {
+    "titre": "Musée 2046",
+    "description": "Bienvenue dans l'exposition. Choisis une salle pour explorer.",
+    "prochaine": "salle-1"
+  },
+  "salle-1": {
+    "titre": "Salle 1 — Mémoire numérique",
+    "description": "Archives, traces et souvenirs conservés dans le temps.",
+    "prochaine": "salle-2"
+  },
+  "salle-2": {
+    "titre": "Salle 2 — Horizons futurs",
+    "description": "Scénarios, créations et visions collectives.",
+    "prochaine": "accueil"
+  }
+}

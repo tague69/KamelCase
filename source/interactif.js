@@ -1,19 +1,40 @@
-// Ce que le programme doit retenir
-let memoire = 100;
+const oeuvres = [
+  { titre: "Œuvre A", memoire: 100 },
+  { titre: "Œuvre B", memoire: 60 },
+  { titre: "Œuvre C", memoire: 80 },
+];
 let enPause = false;
 
-// Les éléments de la page, retrouvés par leur id
 const compteur = document.querySelector("#compteur");
 const boutonPause = document.querySelector("#btn-pause");
+const liste = document.querySelector("#liste");
 
-// Enlève 5 % de mémoire, sauf en pause
-function effacer() {
-  if (enPause) return;
-  memoire = Math.max(0, memoire - 5);
-  compteur.textContent = memoire;
+function moyenne() {
+  let total = 0;
+  for (const oeuvre of oeuvres) {
+    total += oeuvre.memoire;
+  }
+  return Math.round(total / oeuvres.length);
 }
 
-// Au clic : on inverse l'état et on change le texte du bouton
+function afficher() {
+  compteur.textContent = moyenne();
+  liste.textContent = "";
+  for (const oeuvre of oeuvres) {
+    const ligne = document.createElement("li");
+    ligne.textContent = `${oeuvre.titre} : ${oeuvre.memoire} %`;
+    liste.append(ligne);
+  }
+}
+
+function effacer() {
+  if (enPause) return;
+  for (const oeuvre of oeuvres) {
+    oeuvre.memoire = Math.max(0, oeuvre.memoire - 5);
+  }
+  afficher();
+}
+
 boutonPause.addEventListener("click", () => {
   enPause = !enPause;
   boutonPause.textContent = enPause
@@ -21,5 +42,5 @@ boutonPause.addEventListener("click", () => {
     : "Mettre en pause l'effacement";
 });
 
-// Lance effacer() toutes les 4 secondes
+afficher();
 setInterval(effacer, 4000);

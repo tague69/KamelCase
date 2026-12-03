@@ -1,57 +1,55 @@
-<header>
-    <svg class="logo-svg" width="70" height="70" viewBox="0 0 100 100" xmlns="http://w3.org" role="img" aria-label="Logo Kamel Museum">
-    <!-- Petit cadre de musée -->
-    <rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="var(--jaune-lune)" stroke-width="5"/>
-    <rect x="16" y="16" width="68" height="68" rx="4" fill="none" stroke="var(--creme)" stroke-width="2" stroke-dasharray="4 3"/>
-    
-    <!-- Croissant de lune en haut à gauche -->
-    <path d="M 38 24 A 14 14 0 1 0 50 44 A 11 11 0 1 1 38 24 Z" fill="var(--jaune-lune)"/>
-    
-    <!-- Sablier au centre/droite -->
-    <polygon points="48,34 74,34 61,52" fill="none" stroke="var(--creme)" stroke-width="3" stroke-linejoin="round"/>
-    <polygon points="48,70 74,70 61,52" fill="var(--jaune-lune)" stroke="var(--creme)" stroke-width="3" stroke-linejoin="round"/>
-  </svg>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kamel Museum</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="entete-musee">
+    <img src="logo.png" alt="Logo Kamel Museum" class="logo-img">
+    <h1>Kamel Museum</h1>
+  </header>
 
-  <h1>Kamel Museum</h1>
-</header>
+  <main class="galerie">
+    <div class="rangee">
+      <a href="#visites" class="fiche">
+        <div class="cadre-photo">
+          <img src="imagesvisite.jpg" alt="Visites guidées">
+        </div>
+        <h2>Visites guidées</h2>
+      </a>
 
-<main class="galerie">
-  <div class="rangee">
-    <a href="#visites" class="fiche">
-      <div class="cadre-photo">
-        <img src="imagesvisite.jpg" alt="Visites guidées">
-      </div>
-      <h2>Visites guidées</h2>
-    </a>
+      <a href="#salles" class="fiche">
+        <div class="cadre-photo">
+          <img src="imagesalle.jpg" alt="Salles thématiques">
+        </div>
+        <h2>Salles thématiques</h2>
+      </a>
 
-    <a href="#salles" class="fiche">
-      <div class="cadre-photo">
-        <img src="imagesalle.jpg" alt="Salles thématiques">
-      </div>
-      <h2>Salles thématiques</h2>
-    </a>
+      <a href="#insolites" class="fiche">
+        <div class="cadre-photo">
+          <img src="collectioninsolite.jpg" alt="Collections insolites">
+        </div>
+        <h2>Collections insolites</h2>
+      </a>
+    </div>
 
-    <a href="#insolites" class="fiche">
-      <div class="cadre-photo">
-        <img src="collectioninsolite.jpg" alt="Collections insolites">
-      </div>
-      <h2>Collections insolites</h2>
-    </a>
-  </div>
+    <div class="rangee">
+      <a href="#permanentes" class="fiche">
+        <div class="cadre-photo">
+          <img src="expositionpermanente.jpg" alt="Expositions permanentes">
+        </div>
+        <h2>Expositions permanentes</h2>
+      </a>
 
-  <div class="rangee">
-    <a href="#permanentes" class="fiche">
-      <div class="cadre-photo">
-        <img src="expositionpermanente.jpg" alt="Expositions permanentes">
-      </div>
-      <h2>Expositions permanentes</h2>
-    </a>
-
-    <a href="#ephemeres" class="fiche">
-      <div class="cadre-photo">
-        <img src="expositionephemere.jpg" alt="Expositions éphémères">
-      </div>
-      <h2>Expositions éphémères</h2>
-    </a>
-  </div>
-</main>
+      <a href="#ephemeres" class="fiche">
+        <div class="cadre-photo">
+          <img src="expositionephemere.jpg" alt="Expositions éphémères">
+        </div>
+        <h2>Expositions éphémères</h2>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

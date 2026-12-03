@@ -1,10 +1,10 @@
 {
 "rooms":[
-{"id":"climat","name":"Climat et énergie","icon":"☀️","intro":"Comment l'humanité a arrêté de brûler sa maison."},
-{"id":"sante","name":"Santé","icon":"🧬","intro":"Vivre mieux, pas seulement plus longtemps."},
-{"id":"espace","name":"Espace","icon":"🚀","intro":"Regarder vers la Lune sans quitter la Terre des yeux."},
-{"id":"ia","name":"IA et société","icon":"🤖","intro":"Des machines qui aident, sous contrôle humain."},
-{"id":"quotidien","name":"Vie quotidienne","icon":"🏡","intro":"Les petites révolutions du matin au soir."}
+{"id":"climat","name":"Climat et énergie","icon":"","intro":"Comment l'humanité a arrêté de brûler sa maison."},
+{"id":"sante","name":"Santé","icon":"","intro":"Vivre mieux, pas seulement plus longtemps."},
+{"id":"espace","name":"Espace","icon":"","intro":"Regarder vers la Lune sans quitter la Terre des yeux."},
+{"id":"ia","name":"IA et société","icon":"","intro":"Des machines qui aident, sous contrôle humain."},
+{"id":"quotidien","name":"Vie quotidienne","icon":"","intro":"Les petites révolutions du matin au soir."}
 ],
 "works":[
 {"id":"w1","room":"climat","year":2031,"title":"Le Réseau Soleil de Quartier","text":"Chaque toit partage son électricité avec le voisinage grâce à un réseau local et gratuit.","anecdote":"Le premier quartier à l'adopter a tenu une fête nationale pour son premier jour sans facture."},

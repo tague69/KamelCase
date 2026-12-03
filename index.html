@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kamel Museum</title>
+  <link rel="stylesheet" href="./affichage.css">
+</head>
+<body>
+   <h1 class="arc-title">
+    <span class="visually-hidden">KamelMuseum</span>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 1000 360">
+      <defs>
+        <path id="title-arc" d="M -100 380 Q 500 20 1100 380" />
+      </defs>
+      <text textLength="1000" lengthAdjust="spacingAndGlyphs">
+        <textPath href="#title-arc" startOffset="50%" text-anchor="middle">KamelMuseum</textPath>
+      </text>
+    </svg>
+  </h1>
+
+  <main class="galerie">
+    <div class="rangee">
+      <a href="#visites" class="fiche">
+        <div class="cadre-photo">
+          <img src="imagesvisite.jpg" alt="Visites guidées">
+        </div>
+        <h2>Visites guidées</h2>
+      </a>
+
+      <a href="#salles" class="fiche">
+        <div class="cadre-photo">
+          <img src="imagesalle.jpg" alt="Salles thématiques">
+        </div>
+        <h2>Salles thématiques</h2>
+      </a>
+
+      <a href="#insolites" class="fiche">
+        <div class="cadre-photo">
+          <img src="collectioninsolite.jpg" alt="Collections insolites">
+        </div>
+        <h2>Collections insolites</h2>
+      </a>
+    </div>
+
+    <div class="rangee">
+      <a href="#permanentes" class="fiche">
+        <div class="cadre-photo">
+          <img src="expositionpermanente.jpg" alt="Expositions permanentes">
+        </div>
+        <h2>Expositions permanentes</h2>
+      </a>
+
+      <a href="#ephemeres" class="fiche">
+        <div class="cadre-photo">
+          <img src="expositionephemere.jpg" alt="Expositions éphémères">
+        </div>
+        <h2>Expositions éphémères</h2>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

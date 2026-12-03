@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --creme: #f3e9d2;
+}
+
+body {
+  display: flow-root;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--creme);
+  background-image: 
+    linear-gradient(rgba(11, 19, 43, 0.8), rgba(11, 19, 43, 0.8)),
+    url("imagesmusee.png");
+  background-size: cover;      
+  background-position: center;  
+  background-attachment: fixed; 
+}
+
+h1 {
+  width: 100%;
+  margin: 1rem 0 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  transform: translateY(-12px);
+}
+
+.arc-title svg {
+  display: block;
+  width: min(90vw, 1250px);
+  height: auto;
+  margin: auto;
+  overflow: visible;
+  /* Déplace le bloc : 0px horizontalement, -50px verticalement (vers le haut) */
+  transform: translate(30px, -25px); 
+}
+
+
+.arc-title text {
+  fill: #ffffff;
+  font-family: inherit;
+  font-size: 150px;
+  font-weight: 900;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.galerie {
+  display: grid;
+  gap: 1.5rem;
+  width: min(1100px, calc(100% - 2rem));
+  margin: -1.5rem auto 0;
+}
+
+.rangee {
+  display: flex;
+  justify-content: center;
+  gap: 6rem;
+}
+
+.rangee:first-child {
+  width: calc(100% - 100px);
+  margin-left: 50px;
+  justify-content: space-between;
+}
+
+.rangee:last-child {
+  justify-content: space-between;
+  padding: 0 255px;
+}
+
+.fiche {
+  flex: 0 1 180px;
+  min-width: 0;
+  padding: 0.4rem;
+  border-radius: 0.75rem;
+  color: var(--creme);
+  background: rgba(255, 255, 255, 0.12);
+  text-align: center;
+  text-decoration: none;
+}
+
+.cadre-photo {
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.cadre-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.fiche h2 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  line-height: 1.2;
+}
+
+.fiche:hover,
+.fiche:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  outline: 2px solid var(--creme);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 900px) {
+  .rangee:last-child {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .rangee {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .rangee:first-child {
+    width: auto;
+    margin-left: 0;
+  }
+
+  .rangee:first-child,
+  .rangee:last-child {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .fiche {
+    flex-basis: min(42vw, 180px);
+  }
+}

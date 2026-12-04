@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visites guidées | Kamel Museum</title>
+  <link rel="stylesheet" href="./affichage.css">
+  <script src="./visites.js" defer></script>
+</head>
+<body class="page-visites">
+  <header class="visites-entete">
+    <a class="retour-musee" href="./index.html">Retour au musée</a>
+    <h1>Visites guidées</h1>
+    <p>Explorez les salles et leurs œuvres marquantes.</p>
+  </header>
+
+  <main class="visites-main">
+    <p id="etat-chargement" class="etat-chargement" role="status" aria-live="polite">
+      Chargement des visites guidées…
+    </p>
+    <div id="selection-json" class="selection-json" hidden>
+      <p id="aide-json">
+        Le navigateur bloque le chargement automatique depuis un fichier local.
+        Choisis data.json ci-dessous, ou ouvre le site avec Live Server.
+      </p>
+      <label for="fichier-json">Choisir le fichier data.json</label>
+      <input id="fichier-json" type="file" accept=".json,application/json" aria-describedby="aide-json">
+    </div>
+    <div id="salles" class="salles-grid"></div>
+  </main>
+</body>
+</html>

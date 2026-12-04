@@ -7,6 +7,10 @@
   --creme: #f3e9d2;
 }
 
+html {
+  font-size: var(--font-scale, 100%);
+}
+
 body {
   display: flow-root;
   margin: 0;
@@ -53,6 +57,84 @@ h1 {
   clip: rect(0, 0, 0, 0);
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.dyslexia-font {
+  font-family: Arial, Verdana, sans-serif;
+  letter-spacing: 0.025em;
+  line-height: 1.55;
+}
+
+.accessibility-tools {
+  position: fixed;
+  z-index: 20;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: calc(100vw - 2rem);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.accessibility-tools summary {
+  width: fit-content;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(243, 233, 210, 0.8);
+  border-radius: 0.65rem;
+  background: rgba(11, 19, 43, 0.96);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.accessibility-tools summary:focus-visible,
+.accessibility-tools input:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.accessibility-tools[open] {
+  width: min(300px, calc(100vw - 2rem));
+}
+
+.accessibility-tools__panel {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(243, 233, 210, 0.8);
+  border-radius: 0.75rem;
+  background: rgba(11, 19, 43, 0.98);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+}
+
+.font-size-setting__control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.font-size-setting__control input {
+  min-width: 0;
+  flex: 1;
+  accent-color: #dbb41c;
+}
+
+.font-size-setting__control output {
+  min-width: 3.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.accessibility-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.accessibility-check input {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  accent-color: #dbb41c;
 }
 
 .galerie {
@@ -382,6 +464,80 @@ body.secret-mode {
   background: #28144b;
 }
 
+body.high-contrast {
+  --creme: #ffffff;
+  color: #ffffff;
+  background-color: #000000;
+  background-image: none;
+}
+
+.high-contrast .fiche,
+.high-contrast .salle,
+.high-contrast .oeuvre,
+.high-contrast .selection-json {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  background: #000000;
+  box-shadow: none;
+}
+
+.high-contrast .fiche h2,
+.high-contrast .visites-entete h1,
+.high-contrast .salle h2,
+.high-contrast .oeuvre .annee {
+  color: #ffff00;
+  text-shadow: none;
+}
+
+.high-contrast .oeuvre h3,
+.high-contrast .retour-musee {
+  color: #00ffff;
+}
+
+.high-contrast .oeuvre p,
+.high-contrast .intro-salle,
+.high-contrast .visites-entete > p,
+.high-contrast .etat-chargement {
+  color: #ffffff;
+}
+
+.high-contrast .oeuvre .anecdote {
+  color: #ffffff;
+}
+
+.high-contrast .fiche:hover,
+.high-contrast .fiche:focus-visible,
+.high-contrast .retour-musee:hover,
+.high-contrast .retour-musee:focus-visible {
+  outline-color: #ffff00;
+  background: #000000;
+  box-shadow: none;
+}
+
+.high-contrast .arc-title text {
+  fill: #ffff00;
+  filter: none;
+}
+
+.high-contrast .retour-musee {
+  border-color: #00ffff;
+  background: #000000;
+}
+
+.high-contrast .mode-base,
+.high-contrast .accessibility-tools summary,
+.high-contrast .accessibility-tools__panel {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: #000000;
+  box-shadow: none;
+}
+
+.high-contrast .accessibility-tools input,
+.high-contrast .mode-base {
+  accent-color: #ffff00;
+}
+
 @media (max-width: 700px) {
   .page-visites {
     padding: 1rem;
@@ -389,5 +545,9 @@ body.secret-mode {
 
   .salles-grid {
     grid-template-columns: 1fr;
+  }
+
+  .mode-base {
+    bottom: 4.5rem;
   }
 }

@@ -14,14 +14,65 @@ const secretCode = [
 let userInput = [];
 const themeQueryParameter = "vice-city";
 const returnToBaseButton = document.querySelector("#mode-base");
+const fontSizeInput = document.querySelector("#font-size");
+const fontSizeOutput = document.querySelector("#font-size-value");
+const dyslexiaFontInput = document.querySelector("#dyslexia-font");
+const highContrastInput = document.querySelector("#high-contrast");
+const urlParameters = new URLSearchParams(window.location.search);
+const requestedFontSize = Number(urlParameters.get("font-size"));
 
-function synchronizeSiteTheme(isActive) {
-  const currentUrl = new URL(window.location.href);
-  if (isActive) {
-    currentUrl.searchParams.set(themeQueryParameter, "on");
+if (
+  fontSizeInput &&
+  Number.isInteger(requestedFontSize) &&
+  requestedFontSize >= 80 &&
+  requestedFontSize <= 180 &&
+  (requestedFontSize - 80) % 10 === 0
+) {
+  fontSizeInput.value = String(requestedFontSize);
+}
+if (dyslexiaFontInput) {
+  dyslexiaFontInput.checked = urlParameters.get("dyslexia-font") === "on";
+}
+if (highContrastInput) {
+  highContrastInput.checked = urlParameters.get("high-contrast") === "on";
+}
+
+document.body.classList.toggle(
+  "secret-mode",
+  urlParameters.get(themeQueryParameter) === "on"
+);
+if (returnToBaseButton) {
+  returnToBaseButton.hidden = !document.body.classList.contains("secret-mode");
+}
+
+function setBooleanParameter(url, name, isEnabled) {
+  if (isEnabled) {
+    url.searchParams.set(name, "on");
   } else {
-    currentUrl.searchParams.delete(themeQueryParameter);
+    url.searchParams.delete(name);
   }
+}
+
+function applyPreferencesToUrl(url) {
+  setBooleanParameter(
+    url,
+    themeQueryParameter,
+    document.body.classList.contains("secret-mode")
+  );
+  setBooleanParameter(url, "dyslexia-font", dyslexiaFontInput?.checked);
+  setBooleanParameter(url, "high-contrast", highContrastInput?.checked);
+
+  const fontSize = Number(fontSizeInput?.value || 100);
+  if (fontSize === 100) {
+    url.searchParams.delete("font-size");
+  } else {
+    url.searchParams.set("font-size", String(fontSize));
+  }
+}
+
+function synchronizeSitePreferences() {
+  const currentUrl = new URL(window.location.href);
+  applyPreferencesToUrl(currentUrl);
   window.history.replaceState(window.history.state, "", currentUrl.href);
 
   document.querySelectorAll("a[href]").forEach((link) => {
@@ -33,13 +84,20 @@ function synchronizeSiteTheme(isActive) {
       return;
     }
 
-    if (isActive) {
-      destination.searchParams.set(themeQueryParameter, "on");
-    } else {
-      destination.searchParams.delete(themeQueryParameter);
-    }
+    applyPreferencesToUrl(destination);
     link.href = destination.href;
   });
+}
+
+function applyAccessibilityPreferences() {
+  const fontSize = Number(fontSizeInput?.value || 100);
+  document.documentElement.style.setProperty("--font-scale", `${fontSize}%`);
+  if (fontSizeOutput) {
+    fontSizeOutput.textContent = `${fontSize}%`;
+  }
+  document.body.classList.toggle("dyslexia-font", dyslexiaFontInput?.checked || false);
+  document.body.classList.toggle("high-contrast", highContrastInput?.checked || false);
+  synchronizeSitePreferences();
 }
 
 function setSecretMode(isActive) {
@@ -47,13 +105,14 @@ function setSecretMode(isActive) {
   if (returnToBaseButton) {
     returnToBaseButton.hidden = !isActive;
   }
-  synchronizeSiteTheme(isActive);
+  synchronizeSitePreferences();
 }
 
-if (new URLSearchParams(window.location.search).get(themeQueryParameter) === "on") {
-  setSecretMode(true);
-}
+applyAccessibilityPreferences();
 
+fontSizeInput?.addEventListener("input", applyAccessibilityPreferences);
+dyslexiaFontInput?.addEventListener("change", applyAccessibilityPreferences);
+highContrastInput?.addEventListener("change", applyAccessibilityPreferences);
 returnToBaseButton?.addEventListener("click", () => setSecretMode(false));
 
 document.addEventListener("keydown", (event) => {

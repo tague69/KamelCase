@@ -12,6 +12,26 @@
   <button id="mode-base" class="mode-base" type="button" hidden>
     Revenir aux couleurs de base
   </button>
+  <details class="accessibility-tools">
+    <summary>Accessibilité</summary>
+    <div class="accessibility-tools__panel">
+      <div class="font-size-setting">
+        <label for="font-size">Taille du texte</label>
+        <div class="font-size-setting__control">
+          <input id="font-size" type="range" min="80" max="180" step="10" value="100" aria-describedby="font-size-value">
+          <output id="font-size-value" for="font-size" aria-live="polite">100%</output>
+        </div>
+      </div>
+      <label class="accessibility-check">
+        <input id="dyslexia-font" type="checkbox">
+        Police dyslexie (police système lisible)
+      </label>
+      <label class="accessibility-check">
+        <input id="high-contrast" type="checkbox">
+        Contraste élevé
+      </label>
+    </div>
+  </details>
   <header class="visites-entete">
     <a class="retour-musee" href="./index.html">Retour au musée</a>
     <h1>Visites guidées</h1>

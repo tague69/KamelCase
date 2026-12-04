@@ -1,7 +1,12 @@
-
 body{
-    section{
+    background-color: aquamarine;
+}
+section {
+    h3{
+    
+        background-color:  rgb(63, 17, 172);
+        border-radius: 10px;
+        text-align: center;
      
     }
-
 }

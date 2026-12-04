@@ -1,0 +1,109 @@
+:root {
+  --bleu-nuit: #1d2e5e;
+  --jaune-lune: #F4D35E;
+  --creme: #FAF9F6;
+  --bleu-voile: rgba(11, 19, 43, .82);
+  --carte: rgba(250, 249, 246, .94);
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body.theme-celia {
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: var(--creme);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    linear-gradient(var(--bleu-voile), var(--bleu-voile)),
+    url("imagesmusee.png") center / cover fixed no-repeat;
+}
+
+.theme-celia .page-header {
+  width: min(100%, 1000px);
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.theme-celia .page-title {
+  margin: .4rem 0 1rem;
+  color: var(--jaune-lune);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  text-shadow: 0 3px 12px rgba(0,0,0,.45);
+}
+
+.theme-celia .retour-accueil {
+  display: inline-block;
+  margin: .25rem 0 1.5rem;
+  padding: .65rem 1rem;
+  border: 1px solid rgba(244, 211, 94, .7);
+  border-radius: 999px;
+  color: var(--jaune-lune);
+  text-decoration: none;
+  background: rgba(29, 46, 94, .72);
+}
+
+.theme-celia .retour-accueil:hover,
+.theme-celia .retour-accueil:focus-visible {
+  color: var(--bleu-nuit);
+  background: var(--jaune-lune);
+}
+
+.theme-celia .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1rem;
+  width: min(100%, 1000px);
+  margin: 0 auto;
+}
+
+.theme-celia .menu-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 135px;
+  padding: 1.4rem;
+  border: 1px solid rgba(244, 211, 94, .7);
+  border-radius: 12px;
+  color: var(--bleu-nuit);
+  background: var(--carte);
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.theme-celia .menu-card:hover,
+.theme-celia .menu-card:focus-visible {
+  transform: translateY(-4px);
+  background: #fff7d9;
+  box-shadow: 0 12px 28px rgba(0,0,0,.38);
+  outline: 2px solid var(--jaune-lune);
+  outline-offset: 3px;
+}
+
+.theme-celia .contenu-page {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid rgba(244, 211, 94, .55);
+  border-radius: 14px;
+  color: var(--bleu-nuit);
+  background: var(--carte);
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  font-family: Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 600px) {
+  body.theme-celia { background-attachment: scroll; }
+  .theme-celia .menu-card { min-height: 105px; }
+}

@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -290,6 +291,95 @@ h1 {
 .oeuvre .anecdote {
   color: var(--creme);
   font-style: italic;
+}
+
+body.secret-mode {
+  --creme: #fff0fb;
+  color: #fff0fb;
+  background-color: #100822;
+  background-image:
+    radial-gradient(ellipse at 50% 110%, rgba(255, 54, 166, 0.3), transparent 25%),
+    linear-gradient(rgba(12, 8, 39, 0.72), rgba(8, 13, 37, 0.88)),
+    url("makiplays-retrowave.gif");
+}
+
+.secret-mode .arc-title text {
+  fill: #ff4fc3;
+  filter: drop-shadow(0 0 10px rgba(255, 79, 195, 0.9));
+}
+
+.secret-mode .visites-entete h1 {
+  color: #ff4fc3;
+  text-shadow: 0 0 14px rgba(255, 79, 195, 0.8);
+}
+
+.secret-mode .fiche,
+.secret-mode .salle,
+.secret-mode .oeuvre {
+  border: 1px solid rgba(0, 245, 255, 0.58);
+  background-color: rgba(17, 13, 53, 0.82);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.16);
+}
+
+.secret-mode .fiche h2,
+.secret-mode .salle h2 {
+  color: #ff72d2;
+  text-shadow: 0 0 12px rgba(255, 79, 195, 0.7);
+}
+
+.secret-mode .fiche:hover,
+.secret-mode .fiche:focus-visible {
+  background-color: rgba(40, 20, 75, 0.94);
+  outline-color: #00f5ff;
+  box-shadow: 0 0 24px rgba(0, 245, 255, 0.48);
+}
+
+.secret-mode .retour-musee {
+  border-color: #00f5ff;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 245, 255, 0.28);
+}
+
+.secret-mode .oeuvre {
+  border-left: 3px solid #ff4fc3;
+}
+
+.secret-mode .oeuvre h3,
+.secret-mode .oeuvre .annee {
+  color: #00f5ff;
+}
+
+.secret-mode .oeuvre .anecdote {
+  color: #ffb8e9;
+}
+
+.mode-base {
+  position: fixed;
+  z-index: 10;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 1rem;
+  border: 2px solid #00f5ff;
+  border-radius: 0.75rem;
+  color: #ffffff;
+  background: #140d3e;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 245, 255, 0.4);
+}
+
+.mode-base[hidden] {
+  display: none;
+}
+
+.mode-base:hover,
+.mode-base:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  background: #28144b;
 }
 
 @media (max-width: 700px) {

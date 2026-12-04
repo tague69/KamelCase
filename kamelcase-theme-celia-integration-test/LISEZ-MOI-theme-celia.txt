@@ -1,0 +1,28 @@
+KAMEL MUSEUM — THEME CELIA (COPIES DE TEST)
+
+Aucun fichier original n'est remplacé.
+Fichiers ajoutés :
+- theme-celia.css
+- celia-theme.html
+- 46-theme.html
+- Bonnes-nouvelles-theme.html
+- Géopolitique-theme.html
+
+Pour tester :
+1. Décompresser ce dossier à la racine de la branche integration-test,
+   au même niveau que celia.html, celia.css et imagesmusee.png.
+2. Ouvrir celia-theme.html.
+3. Depuis la carte « Collections insolites », ouvrir les nouvelles pages
+   46-theme, puis Géopolitique-theme ou Bonnes-nouvelles-theme.
+
+Les pages de contenu (Sportif.html, Pandemie.html, GM.html, etc.) restent
+des liens vers les fichiers originaux : seul le style des pages de menu
+est repris dans cette première passe.
+
+Le thème utilise les couleurs et le fond de celia.css :
+bleu nuit #1d2e5e, jaune #F4D35E, crème #FAF9F6 et imagesmusee.png.
+
+Important :
+- Les fichiers celia.html, celia.css et toutes les pages d'origine restent intacts.
+- Le fichier celia-theme.html est une copie de l'accueil avec un seul changement
+  fonctionnel : le lien « Collections insolites » pointe vers 46-theme.html.

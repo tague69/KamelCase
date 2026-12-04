@@ -20,10 +20,7 @@ body {
   background-size: cover;      
   background-position: center
 }
-.entete-musee {
-  text-align: center;
-  margin-top: 0;         
-}
+
 
 h1 {
   margin: 1rem;
@@ -72,14 +69,6 @@ header h1 {
   gap: 2.2rem;
   width: min(800px, calc(100% - 2rem));
   margin: -220px auto 0 auto; 
-}
-
-.logo-img {
-  position: relative;
-  z-index: 2;
-  width: 300px;                  
-  height: auto;
-  transform: translateY(-60px);  
 }
 
 .rangee {
